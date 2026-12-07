@@ -1,0 +1,528 @@
+{
+  "intents": [
+    {
+      "tag": "greetings",
+      "category": "general",
+      "patterns": [
+        "hello",
+        "hey",
+        "hi",
+        "good day",
+        "good morning",
+        "good evening",
+        "greetings",
+        "what's up",
+        "how is it going",
+        "how are you"
+      ],
+      "responses": [
+        "Hello! I am MedBot, your AI healthcare assistant. Tell me your symptoms or ask about prevention, medications, or heart risk.",
+        "Hey there! How can I assist with your health questions today?"
+      ],
+      "isEmergency": false
+    },
+    {
+      "tag": "goodbye",
+      "category": "general",
+      "patterns": [
+        "cya",
+        "see you later",
+        "goodbye",
+        "have a good day",
+        "bye",
+        "ciao",
+        "see ya",
+        "exit",
+        "talk to you later"
+      ],
+      "responses": [
+        "Take care and stay healthy! Goodbye.",
+        "Have a nice day! Reach out anytime you have health questions."
+      ],
+      "isEmergency": false
+    },
+    {
+      "tag": "thanks",
+      "category": "general",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "that helped",
+        "awesome",
+        "great help",
+        "appreciate it"
+      ],
+      "responses": [
+        "You're welcome! Wishing you good health.",
+        "Glad I could help! Let me know if you have any other symptoms or questions."
+      ],
+      "isEmergency": false
+    },
+    {
+      "tag": "name",
+      "category": "general",
+      "patterns": [
+        "what is your name",
+        "what should i call you",
+        "what's your name",
+        "who are you",
+        "can you tell me your name"
+      ],
+      "responses": [
+        "You can call me MedBot — your intelligent medical assistance chatbot!",
+        "I am MedBot, a healthcare assistant built on the MERN stack."
+      ],
+      "isEmergency": false
+    },
+    {
+      "tag": "bot_capabilities",
+      "category": "general",
+      "patterns": [
+        "what do you do",
+        "what can you do",
+        "how can you help me",
+        "help",
+        "features"
+      ],
+      "responses": [
+        "I can help check common symptoms (like cold, fever, diabetes, asthma, or mood concerns), share evidence-aligned prevention & nutrition tips, guide you to doctor consultations, and assess heart disease risk."
+      ],
+      "isEmergency": false
+    },
+    {
+      "tag": "age",
+      "category": "general",
+      "patterns": [
+        "how old",
+        "how old are you",
+        "what is your age",
+        "age"
+      ],
+      "responses": [
+        "I am MedBot v2.0, continuously updated to assist you 24/7."
+      ],
+      "isEmergency": false
+    },
+    {
+      "tag": "crisis_support",
+      "category": "emergency",
+      "patterns": [
+        "looking at death",
+        "suicidal",
+        "want to die",
+        "kill myself",
+        "self harm",
+        "hurt myself",
+        "end my life",
+        "can't breathe at all",
+        "severe chest pain"
+      ],
+      "responses": [
+        "If you are experiencing thoughts of self-harm, severe chest pain, or extreme difficulty breathing, please seek immediate emergency help right away. Call your local emergency number (e.g., 911 in the US, 112 in the EU/India) or reach a crisis helpline (call or text 988 in the US/Canada, or find international helplines at https://findahelpline.com/). You are not alone, and immediate medical/crisis support is available 24/7."
+      ],
+      "structuredAdvice": {
+        "medicines": [],
+        "preventions": [
+          "Contact emergency services (911 / 112) or go to the nearest emergency room immediately.",
+          "Call or text 988 (Suicide & Crisis Lifeline) or reach out to a trusted family member or doctor right now."
+        ],
+        "foods": [],
+        "disclaimer": "Emergency warning: Automated chatbots cannot handle medical or mental health emergencies. Seek human emergency care immediately."
+      },
+      "isEmergency": true
+    },
+    {
+      "tag": "common_cold_symptoms",
+      "category": "symptoms",
+      "patterns": [
+        "runny or stuffy nose",
+        "i got runny nose",
+        "runny nose",
+        "stuffy nose",
+        "sore throat",
+        "cough",
+        "congestion",
+        "slight body aches or mild headache",
+        "sneezing",
+        "low-grade fever",
+        "generally feeling unwell",
+        "malaise",
+        "i think i have a cold"
+      ],
+      "responses": [
+        "Your symptoms (such as runny/stuffy nose, sneezing, sore throat, or mild cough) commonly align with a common cold. Rest, stay hydrated, and review the care guide below."
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "OTC options (ask a pharmacist): Dextromethorphan (cough suppressant), Saline nasal spray / decongestants, Acetaminophen or Ibuprofen for mild aches"
+        ],
+        "preventions": [
+          "Wash hands frequently with soap and water",
+          "Avoid touching your eyes, nose, and mouth",
+          "Clean frequently touched surfaces",
+          "Stay hydrated and get plenty of rest"
+        ],
+        "foods": [
+          "Warm chicken soup or broth",
+          "Vitamin C-rich fruits (oranges, kiwi)",
+          "Leafy greens & broccoli",
+          "Oatmeal, ginger, and garlic"
+        ],
+        "disclaimer": "Educational guidance only — consult a pharmacist or doctor before taking medications, especially if symptoms last over 10 days or worsen."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "common_cold_prevention",
+      "category": "prevention",
+      "patterns": [
+        "what medicines can i buy to help me with my common cold",
+        "tell me some prevention method from common cold",
+        "what should i eat or drink if i am suffering from common cold",
+        "how can i keep from getting a cold or the flu",
+        "i got common cold",
+        "cold treatment",
+        "cold prevention"
+      ],
+      "responses": [
+        "Here is general care, prevention, and nutrition guidance for managing or preventing the common cold:"
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "OTC relief (verify with a pharmacist): Dextromethorphan, Nasal decongestant, Antihistamines (e.g., Diphenhydramine for nighttime), Paracetamol/Acetaminophen"
+        ],
+        "preventions": [
+          "Wash hands thoroughly for at least 20 seconds",
+          "Avoid touching your face",
+          "Disinfect shared surfaces and use alcohol-based hand sanitizer",
+          "Get annual flu vaccination and adequate sleep"
+        ],
+        "foods": [
+          "Garlic & ginger tea",
+          "Vitamin C-containing fruits",
+          "Leafy greens & broccoli",
+          "Warm oatmeal and chicken soup"
+        ],
+        "disclaimer": "Always check active ingredients to avoid double-dosing combination cold medicines."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "fever_symptoms",
+      "category": "symptoms",
+      "patterns": [
+        "sweating",
+        "chills and shivering",
+        "headache",
+        "muscle aches",
+        "loss of appetite",
+        "irritability",
+        "dehydration",
+        "general weakness",
+        "high temperature",
+        "i feel feverish"
+      ],
+      "responses": [
+        "Symptoms such as chills, shivering, sweating, muscle aches, and weakness often accompany a fever. Monitor your temperature and stay well hydrated."
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "OTC fever reducers (adult guidance): Acetaminophen (Paracetamol) or Ibuprofen as directed on label (avoid Aspirin in children/teens due to Reye's syndrome risk)"
+        ],
+        "preventions": [
+          "Drink water, oral rehydration solution (ORS), or clear broths",
+          "Rest in a cool, comfortable environment",
+          "Seek prompt medical care if fever exceeds 103°F (39.4°C), lasts > 3 days, or comes with stiff neck/confusion/rash"
+        ],
+        "foods": [
+          "Electrolyte fluids and coconut water",
+          "Light soups, oatmeal, and steamed vegetables",
+          "Vitamin C-rich fruits"
+        ],
+        "disclaimer": "Educational guidance only. Seek urgent medical attention for very high or persistent fevers."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "fever_prevention",
+      "category": "prevention",
+      "patterns": [
+        "what medicines can i buy to help me with my fever",
+        "tell me some prevention method from fever",
+        "what should i eat or drink if i am suffering from fever",
+        "how can i keep from getting a fever",
+        "i got fever",
+        "fever medicine",
+        "fever prevention"
+      ],
+      "responses": [
+        "Here are standard fever management, infection-prevention tips, and supportive foods:"
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "OTC options: Acetaminophen (Paracetamol) or Ibuprofen (consult a doctor for proper dosing; avoid Aspirin in people under 19)"
+        ],
+        "preventions": [
+          "Wash hands regularly",
+          "Cover mouth and nose when coughing or sneezing",
+          "Avoid sharing cups, utensils, and towels",
+          "Clean frequently used surfaces"
+        ],
+        "foods": [
+          "Chicken soup and clear broths",
+          "Garlic, ginger, and mild spices",
+          "Leafy greens, broccoli, and oatmeal",
+          "Hydrating fruits and oral rehydration fluids"
+        ],
+        "disclaimer": "Consult a physician if fever persists beyond 72 hours or accompanies severe symptoms."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "diabetes_symptoms",
+      "category": "symptoms",
+      "patterns": [
+        "increased hunger",
+        "increased thirst",
+        "unexplained weight loss",
+        "weight loss",
+        "frequent urination",
+        "blurry vision",
+        "extreme fatigue",
+        "diabetes symptoms"
+      ],
+      "responses": [
+        "Increased thirst, frequent urination, unexplained weight loss, blurry vision, and extreme fatigue can be warning signs of diabetes. Please schedule a fasting blood glucose / HbA1c test with a healthcare provider."
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "Prescription management only — requires blood sugar testing and physician supervision"
+        ],
+        "preventions": [
+          "Schedule HbA1c and fasting blood sugar screening with your doctor",
+          "Limit sugary drinks and refined carbohydrates",
+          "Engage in regular physical activity"
+        ],
+        "foods": [
+          "Non-starchy leafy greens",
+          "High-fiber whole foods, avocados, nuts, and eggs"
+        ],
+        "disclaimer": "Diabetes diagnosis and medication dosing must be performed by a licensed physician."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "diabetes_prevention",
+      "category": "prevention",
+      "patterns": [
+        "what medicines can i buy to help me with my diabetes",
+        "tell me some prevention method from diabetes",
+        "what should i eat or drink if i am suffering from diabetes",
+        "how can i keep from getting diabetes",
+        "diabetes prevention",
+        "diabetes diet",
+        "control blood sugar"
+      ],
+      "responses": [
+        "Managing or preventing diabetes centers on medical supervision, balanced low-glycemic nutrition, and regular exercise:"
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "Doctor-prescribed only (not OTC): Metformin, DPP-4 inhibitors, GLP-1 / SGLT2 therapies, or Insulin depending on type and lab results"
+        ],
+        "preventions": [
+          "Cut added sugar and refined carbohydrates",
+          "Exercise at least 150 minutes per week",
+          "Choose water as your primary beverage",
+          "Maintain a healthy weight, watch portion sizes, and quit smoking"
+        ],
+        "foods": [
+          "Leafy greens (spinach, kale)",
+          "Avocados, eggs, and lean proteins",
+          "High-fiber legumes and berries"
+        ],
+        "disclaimer": "Never start or adjust insulin or diabetes prescriptions without your doctor's direction."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "depression_symptoms",
+      "category": "symptoms",
+      "patterns": [
+        "hopeless outlook",
+        "lost interest",
+        "increased fatigue",
+        "sleep problem",
+        "insomnia",
+        "anxiety",
+        "change in weight",
+        "feeling depressed",
+        "persistent sadness",
+        "depression symptoms"
+      ],
+      "responses": [
+        "Persistent sadness, loss of interest, sleep changes, anxiety, or fatigue may indicate depression. Speaking with a primary care doctor or licensed mental health professional can make a real difference."
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "Prescription treatment only — evaluated and prescribed by a psychiatrist or physician"
+        ],
+        "preventions": [
+          "Reach out to a doctor, therapist, or trusted person",
+          "Maintain regular sleep and gentle daily movement",
+          "If you ever feel overwhelmed or hopeless, call/text 988 (US/CA) or local support lines"
+        ],
+        "foods": [
+          "Omega-3 rich foods (salmon, walnuts, flaxseed)",
+          "Vitamin D sources, beans, and legumes"
+        ],
+        "disclaimer": "Mental health support works best with a qualified clinician. Seek immediate help if you have thoughts of self-harm."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "depression_prevention",
+      "category": "prevention",
+      "patterns": [
+        "what medicines can i buy to help me with my depression",
+        "tell me some prevention method from depression",
+        "what should i eat or drink if i am suffering from depression",
+        "how can i keep from getting depression",
+        "depression help",
+        "mental health tips"
+      ],
+      "responses": [
+        "Supporting mental well-being combines professional guidance with healthy daily habits:"
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "Doctor-prescribed only (cannot be bought OTC): SSRIs/SNRIs or other clinician-guided therapies (e.g., Brexpiprazole, Quetiapine only when specifically prescribed)"
+        ],
+        "preventions": [
+          "Exercise regularly and get natural daylight",
+          "Limit excessive social media scrolling",
+          "Build strong social connections and talk to a counselor",
+          "Keep a consistent sleep schedule"
+        ],
+        "foods": [
+          "Vitamin D-rich foods",
+          "Omega-3 fatty acids (fish, chia, walnuts)",
+          "Beans, legumes, and whole grains"
+        ],
+        "disclaimer": "Antidepressants and mood medications require a formal clinical evaluation and prescription."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "asthma_symptoms",
+      "category": "symptoms",
+      "patterns": [
+        "coughing",
+        "tightness in the chest",
+        "shortness of breath",
+        "difficulty talking",
+        "wheezing",
+        "panic",
+        "asthma attack",
+        "asthma symptoms"
+      ],
+      "responses": [
+        "Wheezing, chest tightness, coughing, and shortness of breath are common signs of asthma. If you are struggling to breathe or have trouble speaking in full sentences, seek emergency medical care immediately."
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "Use your prescribed rescue inhaler (e.g., Albuterol / ProAir HFA) if you have an asthma action plan; otherwise seek urgent medical evaluation"
+        ],
+        "preventions": [
+          "Sit upright and stay calm while accessing medical help",
+          "Move away from smoke, dust, or known triggers",
+          "Seek emergency care if lips turn bluish or rescue inhaler does not relieve breathing"
+        ],
+        "foods": [
+          "Vitamin-rich fruits and vegetables (carrots, broccoli, cantaloupe)"
+        ],
+        "disclaimer": "Difficulty breathing or chest tightness can become life-threatening quickly. Seek immediate emergency help if severe."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "asthma_prevention",
+      "category": "prevention",
+      "patterns": [
+        "what medicines can i buy to help me with my asthma",
+        "tell me some prevention method from asthma",
+        "what should i eat or drink if i am suffering from asthma",
+        "how can i keep from getting asthma",
+        "asthma prevention",
+        "inhaler"
+      ],
+      "responses": [
+        "Long-term asthma control relies on a doctor-prescribed action plan and trigger avoidance:"
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "Doctor-prescribed inhalers/medications only: Short-acting beta-agonists (e.g., Albuterol / ProAir HFA), inhaled corticosteroids, or anticholinergics (epinephrine is emergency-only)"
+        ],
+        "preventions": [
+          "Identify and avoid personal asthma triggers",
+          "Stay away from allergens, pollen, and dust mites",
+          "Avoid tobacco smoke and air pollution of any type"
+        ],
+        "foods": [
+          "Carrots, broccoli, and cantaloupe",
+          "Fresh fruits and balanced meals (avoid known food allergens)"
+        ],
+        "disclaimer": "Asthma inhalers require a prescription and proper inhaler-technique instruction from a clinician."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "acne_care",
+      "category": "symptoms",
+      "patterns": [
+        "i got blackheads",
+        "blackheads",
+        "acne",
+        "pimples",
+        "skin breakouts",
+        "oily skin spots"
+      ],
+      "responses": [
+        "Blackheads and mild acne occur when hair follicles become clogged with oil and dead skin cells. Gentle skincare helps prevent irritation and scarring."
+      ],
+      "structuredAdvice": {
+        "medicines": [
+          "OTC options: Salicylic acid or Benzoyl peroxide cleansers; Dermatologist-prescribed options: Topical retinoids, Azelaic acid, or oral therapies"
+        ],
+        "preventions": [
+          "Wash affected skin gently no more than twice daily with lukewarm water",
+          "Do not squeeze spots or pick blackheads (prevents scarring)",
+          "Use non-comedogenic, fragrance-free skincare and remove makeup before bed",
+          "Shower promptly after exercising"
+        ],
+        "foods": [
+          "Water, low-glycemic whole foods, and antioxidant-rich vegetables"
+        ],
+        "disclaimer": "Consult a dermatologist for severe, painful, or cystic acne before using prescription retinoids or oral medications."
+      },
+      "isEmergency": false
+    },
+    {
+      "tag": "consultation",
+      "category": "consultation",
+      "patterns": [
+        "who should i contact for consultation",
+        "is there any doctor available",
+        "can you give me some suggestions for doctor consultations",
+        "can you set up a meeting with a doctor for consultation",
+        "consultation",
+        "book a doctor",
+        "telehealth"
+      ],
+      "responses": [
+        "For professional medical advice, consult your local primary care / family physician, or explore verified telehealth platforms such as Practo, 1mg (https://www.1mg.com/online-doctor-consultation), Tata Health, Teladoc, or your national health service."
+      ],
+      "isEmergency": false
+    }
+  ]
+}
