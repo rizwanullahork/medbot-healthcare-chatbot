@@ -1,24 +1,13 @@
 require('dotenv').config();
-const { connectDB } = require('./config/db');
 const { createApp } = require('./app');
-const { seedDefaultIntents } = require('./scripts/seedIntents');
-const Intent = require('./models/Intent');
-const nlpEngine = require('./services/nlpEngine');
-const heartRiskService = require('./services/heartRiskService');
+const { ensureInitialized } = require('./services/bootstrap');
 
 async function bootstrap() {
-  const dbInfo = await connectDB();
-  console.log(`Connected to database (${dbInfo.mode})`);
-
-  const seedResult = await seedDefaultIntents();
-  console.log(`Intents ready (${seedResult.count} total, seeded=${seedResult.seeded})`);
-
-  const intents = await Intent.find({}).lean();
-  const nlpStats = nlpEngine.train(intents);
-  console.log(`NLP Engine trained: ${nlpStats.intentCount} intents, accuracy=${nlpStats.trainingAccuracy}`);
-
-  heartRiskService.init();
-  console.log(`Heart Risk Model initialized: testAccuracy=${heartRiskService.testAccuracy}`);
+  const info = await ensureInitialized();
+  console.log(`Connected to database (${info.dbInfo.mode})`);
+  console.log(`Intents ready (${info.seedResult.count} total, seeded=${info.seedResult.seeded})`);
+  console.log(`NLP Engine trained: ${info.nlpStats.intentCount} intents, accuracy=${info.nlpStats.trainingAccuracy}`);
+  console.log(`Heart Risk Model initialized: testAccuracy=${info.heartAccuracy}`);
 
   const app = createApp();
   const port = Number(process.env.PORT) || 5000;

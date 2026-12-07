@@ -16,6 +16,8 @@ export function setStoredToken(token) {
   else localStorage.removeItem('medbot_token');
 }
 
+const API_BASE = `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api`;
+
 async function request(path, options = {}) {
   const token = getStoredToken();
   const headers = {
@@ -27,7 +29,7 @@ async function request(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers
   });

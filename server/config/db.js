@@ -2,10 +2,22 @@ const dns = require('dns');
 const mongoose = require('mongoose');
 
 let memoryServer = null;
+let cachedConnPromise = null;
 
 async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return { mode: 'cached', uri: mongoose.connection.host };
+  }
+
   const useMemory = process.env.USE_MEMORY_DB === 'true';
-  let mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/medbot';
+  let mongoUri = process.env.MONGO_URI;
+
+  if (!useMemory && !mongoUri) {
+    if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+      throw new Error('MONGO_URI environment variable is not set');
+    }
+    mongoUri = 'mongodb://127.0.0.1:27017/medbot';
+  }
 
   if (!useMemory && mongoUri.startsWith('mongodb+srv://')) {
     try {
@@ -22,14 +34,18 @@ async function connectDB() {
   }
 
   try {
-    await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 5000
-    });
+    if (!cachedConnPromise) {
+      cachedConnPromise = mongoose.connect(mongoUri, {
+        serverSelectionTimeoutMS: 8000
+      });
+    }
+    await cachedConnPromise;
     return {
       mode: useMemory ? 'memory' : 'mongodb',
       uri: mongoUri
     };
   } catch (err) {
+    cachedConnPromise = null;
     if (!useMemory && process.env.ALLOW_MEMORY_FALLBACK === 'true') {
       const { MongoMemoryServer } = require('mongodb-memory-server');
       memoryServer = await MongoMemoryServer.create();
@@ -45,6 +61,7 @@ async function connectDB() {
 }
 
 async function disconnectDB() {
+  cachedConnPromise = null;
   await mongoose.disconnect();
   if (memoryServer) {
     await memoryServer.stop();

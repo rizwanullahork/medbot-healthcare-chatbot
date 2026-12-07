@@ -45,13 +45,21 @@ function createApp() {
   app.use('/api/intents', intentRoutes);
   app.use('/api/heart', heartRoutes);
 
-  // Serve built React frontend in production if present
+  // Serve built React frontend in combined production if present; otherwise expose API root info
   const clientDist = path.join(__dirname, '..', 'client', 'dist');
   if (fs.existsSync(clientDist)) {
     app.use(express.static(clientDist));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api/')) return next();
       return res.sendFile(path.join(clientDist, 'index.html'));
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.json({
+        name: 'MedBot Healthcare Assistant API',
+        status: 'ok',
+        health: '/api/health'
+      });
     });
   }
 

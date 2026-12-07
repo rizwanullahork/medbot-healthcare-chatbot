@@ -1,6 +1,6 @@
-const fs = require('fs');
 const path = require('path');
 const Intent = require('../models/Intent');
+const defaultIntents = require('../data/intents.json');
 
 async function seedDefaultIntents({ force = false } = {}) {
   const existingCount = await Intent.countDocuments();
@@ -8,8 +8,7 @@ async function seedDefaultIntents({ force = false } = {}) {
     return { seeded: false, count: existingCount };
   }
 
-  const intentsPath = path.join(__dirname, '..', 'data', 'intents.json');
-  const raw = JSON.parse(fs.readFileSync(intentsPath, 'utf8'));
+  const raw = defaultIntents;
 
   if (force) {
     await Intent.deleteMany({});

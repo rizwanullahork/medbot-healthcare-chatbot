@@ -158,4 +158,12 @@ describe('MedBot MERN API & Services', () => {
     assert.equal(chatRes.status, 200);
     assert.equal(chatRes.body.botMessage.intent, 'migraine_symptoms');
   });
+
+  it('Vercel serverless handler (api/index.js) responds cleanly to /api/health', async () => {
+    const serverlessHandler = require('../api/index');
+    const res = await request(serverlessHandler).get('/api/health');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.status, 'ok');
+    assert.equal(res.body.dbState, 'connected');
+  });
 });
