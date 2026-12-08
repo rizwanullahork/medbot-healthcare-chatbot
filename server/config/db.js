@@ -19,7 +19,7 @@ async function connectDB() {
     mongoUri = 'mongodb://127.0.0.1:27017/medbot';
   }
 
-  if (!useMemory && mongoUri.startsWith('mongodb+srv://')) {
+  if (!useMemory && process.platform === 'win32' && !process.env.VERCEL && mongoUri.startsWith('mongodb+srv://')) {
     try {
       dns.setServers(['8.8.8.8', '1.1.1.1']);
     } catch {

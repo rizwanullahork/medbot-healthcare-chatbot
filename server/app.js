@@ -17,11 +17,30 @@ const heartRiskService = require('./services/heartRiskService');
 function createApp() {
   const app = express();
 
+  const configuredOrigins = (process.env.CLIENT_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(
     cors({
-      origin: process.env.CLIENT_ORIGIN || true,
-      credentials: true
+      origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        const normalized = origin.replace(/\/+$/, '');
+        if (configuredOrigins.length === 0) return callback(null, true);
+        if (configuredOrigins.includes(normalized)) return callback(null, true);
+        if (
+          normalized.endsWith('.vercel.app') &&
+          configuredOrigins.some((o) => o.endsWith('.vercel.app'))
+        ) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'x-guest-id']
     })
   );
   app.use(express.json({ limit: '1mb' }));

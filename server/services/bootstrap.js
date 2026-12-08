@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const { connectDB } = require('../config/db');
 const { seedDefaultIntents } = require('../scripts/seedIntents');
 const Intent = require('../models/Intent');
@@ -27,8 +28,8 @@ async function runInitialization() {
   };
 }
 
-function ensureInitialized() {
-  if (!initPromise) {
+async function ensureInitialized() {
+  if (!initPromise || mongoose.connection.readyState !== 1) {
     initPromise = runInitialization().catch((err) => {
       initPromise = null;
       throw err;

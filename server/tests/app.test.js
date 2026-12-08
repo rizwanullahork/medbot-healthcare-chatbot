@@ -159,11 +159,28 @@ describe('MedBot MERN API & Services', () => {
     assert.equal(chatRes.body.botMessage.intent, 'migraine_symptoms');
   });
 
-  it('Vercel serverless handler (api/index.js) responds cleanly to /api/health', async () => {
+  it('Vercel serverless handler (api/index.js) responds cleanly to / and /api/health', async () => {
     const serverlessHandler = require('../api/index');
+    const rootRes = await request(serverlessHandler).get('/');
+    assert.equal(rootRes.status, 200);
+    assert.ok(rootRes.body?.status === 'ok' || /MedBot/.test(rootRes.text));
+
     const res = await request(serverlessHandler).get('/api/health');
     assert.equal(res.status, 200);
     assert.equal(res.body.status, 'ok');
     assert.equal(res.body.dbState, 'connected');
+  });
+
+  it('CORS accepts Vercel preview origin when CLIENT_ORIGIN has trailing slash or multiple origins', async () => {
+    process.env.CLIENT_ORIGIN = 'http://localhost:5173,https://medbot-healthcare-chatbot.vercel.app/';
+    const corsApp = createApp();
+    const res = await request(corsApp)
+      .get('/api/health')
+      .set('Origin', 'https://medbot-healthcare-chatbot-9skn.vercel.app');
+    assert.equal(res.status, 200);
+    assert.equal(
+      res.headers['access-control-allow-origin'],
+      'https://medbot-healthcare-chatbot-9skn.vercel.app'
+    );
   });
 });

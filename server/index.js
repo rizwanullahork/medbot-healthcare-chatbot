@@ -1,6 +1,7 @@
 require('dotenv').config();
 const { createApp } = require('./app');
 const { ensureInitialized } = require('./services/bootstrap');
+const serverlessHandler = require('./api/index');
 
 async function bootstrap() {
   const info = await ensureInitialized();
@@ -16,7 +17,11 @@ async function bootstrap() {
   });
 }
 
-bootstrap().catch((err) => {
-  console.error('Failed to start MedBot server:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  bootstrap().catch((err) => {
+    console.error('Failed to start MedBot server:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = serverlessHandler;
